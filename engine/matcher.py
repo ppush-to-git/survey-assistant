@@ -3,8 +3,18 @@ from database.db import get_all_profile_data, get_all_question_aliases
 from engine.normalizer import normalize_question, normalize_synonyms
 
 
+
 FIELD_ALIASES = {
     ("automotive", "fuel_type"): [
+        "fuel type",
+        "type of fuel",
+        "what fuel",
+        "fuel does your vehicle use",
+        "fuel does your car use",
+        "vehicle runs on",
+    ],
+
+    ("automotive", "preferred_fuel"): [
         "fuel type",
         "type of fuel",
         "what fuel",
@@ -32,6 +42,7 @@ FIELD_ALIASES = {
         "what do you do for work",
     ],
 }
+
 
 
 def match_question_detailed(question: str):

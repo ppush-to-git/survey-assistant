@@ -3,7 +3,6 @@ import re
 import unicodedata
 
 
-# Words that should be treated as equivalent.
 SYNONYMS = {
     "car": "vehicle",
     "automobile": "vehicle",
@@ -14,13 +13,6 @@ SYNONYMS = {
 def normalize_question(question: str) -> str:
     """
     Normalize a survey question for matching.
-
-    Operations:
-    - Normalize Unicode characters.
-    - Convert text to lowercase.
-    - Remove punctuation.
-    - Replace punctuation with spaces.
-    - Remove unnecessary whitespace.
     """
 
     if not isinstance(question, str):
@@ -47,11 +39,6 @@ def normalize_question(question: str) -> str:
 def normalize_synonyms(text: str) -> str:
     """
     Replace known synonyms with their canonical terms.
-
-    Example:
-        automobile -> vehicle
-        car -> vehicle
-        auto -> vehicle
     """
 
     if not isinstance(text, str):
@@ -59,7 +46,6 @@ def normalize_synonyms(text: str) -> str:
 
     for synonym, canonical in SYNONYMS.items():
         pattern = rf"\b{re.escape(synonym)}\b"
-
         text = re.sub(pattern, canonical, text)
 
     return text
