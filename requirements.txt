@@ -1,1 +1,5 @@
-requirements.txt
+
+# Survey Assistant
+
+# M5 - Browser automation
+playwright
