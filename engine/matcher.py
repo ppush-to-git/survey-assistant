@@ -1,6 +1,6 @@
 
 from database.db import get_all_profile_data, get_all_question_aliases
-from engine.normalizer import normalize_question
+from engine.normalizer import normalize_question, normalize_synonyms
 
 
 # Known phrases associated with profile fields.
@@ -44,7 +44,7 @@ def match_question(question: str):
         None: If no reliable match is found.
     """
 
-    normalized_question = normalize_question(question)
+    normalized_question = normalize_synonyms(normalize_question(question))
 
     if not normalized_question:
         return None
@@ -86,7 +86,7 @@ def match_question(question: str):
         aliases = aliases + [field.replace("_", " ")]
 
         for alias in aliases:
-            normalized_alias = normalize_question(alias)
+            normalized_alias = normalize_synonyms(normalize_question(alias))
 
             # Match complete phrases, not partial words.
             if f" {normalized_alias} " in f" {normalized_question} ":
