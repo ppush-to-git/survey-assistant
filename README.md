@@ -108,7 +108,7 @@ employment | status | Self-employed | text | fact
 - [x] M0 - Project setup
 - [x] M1 - Database CRUD
 - [x] M2 - Profile manager CLI
-- [ ] M3 - Question matching engine
+- [x] M3 - Question matching engine
 - [ ] M4 - Interactive profile learning
 - [ ] M5 - Playwright integration
 

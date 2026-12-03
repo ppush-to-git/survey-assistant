@@ -1,5 +1,5 @@
 
-from database.db import get_all_profile_data
+from database.db import get_all_profile_data, get_all_question_aliases
 from engine.normalizer import normalize_question
 
 
@@ -49,8 +49,22 @@ def match_question(question: str):
     if not normalized_question:
         return None
 
-    # Load all existing profile entries.
+    # Load existing profile entries.
     profile = get_all_profile_data()
+
+    # Load learned question aliases.
+    learned_aliases = get_all_question_aliases()
+
+    # Organize learned aliases by their associated profile field.
+    learned_fields = {}
+
+    for question_alias, category, field in learned_aliases:
+        key = (category, field)
+
+        if key not in learned_fields:
+            learned_fields[key] = []
+
+        learned_fields[key].append(question_alias)
 
     matches = []
 
@@ -61,7 +75,12 @@ def match_question(question: str):
         data_type = record[4]
         information_type = record[5]
 
+        # Combine hardcoded and learned aliases.
         aliases = FIELD_ALIASES.get((category, field), [])
+
+        aliases = aliases + learned_fields.get(
+            (category, field), []
+        )
 
         # Also allow matching the actual field name.
         aliases = aliases + [field.replace("_", " ")]

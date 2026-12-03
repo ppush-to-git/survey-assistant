@@ -1,5 +1,6 @@
 
 from profile_manager import manager
+from interface.survey import process_question
 
 
 def display_profile(profile):
@@ -13,10 +14,6 @@ def display_profile(profile):
     current_category = None
 
     for entry in profile:
-
-        # Database row structure
-        # id, category, field, value, data_type,
-        # information_type, created_at, updated_at
 
         category = entry[1]
 
@@ -138,6 +135,15 @@ def search_profile():
     display_profile(results)
 
 
+def process_survey():
+
+    print("\n========== PROCESS SURVEY QUESTION ==========")
+
+    question = input("\nEnter survey question: ")
+
+    process_question(question)
+
+
 def main():
 
     while True:
@@ -151,7 +157,8 @@ def main():
         print("4. Update information")
         print("5. Delete information")
         print("6. Search profile")
-        print("7. Exit")
+        print("7. Process survey question")
+        print("8. Exit")
 
         choice = input("\nSelect an option: ").strip()
 
@@ -174,6 +181,9 @@ def main():
             search_profile()
 
         elif choice == "7":
+            process_survey()
+
+        elif choice == "8":
             print("\nGoodbye!")
             break
 

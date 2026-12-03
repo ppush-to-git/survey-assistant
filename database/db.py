@@ -4,8 +4,11 @@ DB_PATH = "database/profile.db"
 
 
 def get_connection():
-    return sqlite3.connect(DB_PATH)
 
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute("PRAGMA foreign_keys = ON")
+
+    return conn
 
 def initialize_database():
 
@@ -141,6 +144,82 @@ def get_category_data(category):
         )
 
         return cursor.fetchall()
+
+    finally:
+        conn.close()
+
+
+def add_question_alias(question_alias, category, field):
+    conn = get_connection()
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO question_aliases (question_alias, category, field)
+            VALUES (?, ?, ?)
+        """, (question_alias, category, field))
+
+        conn.commit()
+        return True
+
+    except sqlite3.IntegrityError:
+        return False
+
+    finally:
+        conn.close()
+
+
+def get_question_alias(question_alias):
+    conn = get_connection()
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT question_alias, category, field
+            FROM question_aliases
+            WHERE question_alias = ?
+        """, (question_alias,))
+
+        return cursor.fetchone()
+
+    finally:
+        conn.close()
+
+
+def get_all_question_aliases():
+    conn = get_connection()
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT question_alias, category, field
+            FROM question_aliases
+            ORDER BY id
+        """)
+
+        return cursor.fetchall()
+
+    finally:
+        conn.close()
+
+
+def delete_question_alias(question_alias):
+    conn = get_connection()
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            DELETE FROM question_aliases
+            WHERE question_alias = ?
+        """, (question_alias,))
+
+        conn.commit()
+
+        return cursor.rowcount > 0
 
     finally:
         conn.close()

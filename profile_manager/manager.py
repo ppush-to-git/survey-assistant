@@ -4,7 +4,6 @@ from database import db
 
 def add_information(category, field, value, data_type="text",
                     information_type="fact"):
-
     category = category.strip().lower()
     field = field.strip().lower()
     value = str(value).strip()
@@ -16,12 +15,10 @@ def add_information(category, field, value, data_type="text",
         raise ValueError("Information type must be fact or preference.")
 
     db.add_profile_data(
-        category,
-        field,
-        value,
-        data_type,
-        information_type
+        category, field, value, data_type, information_type
     )
+
+    return True
 
 
 def get_information(category, field):
