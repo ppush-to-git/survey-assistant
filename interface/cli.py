@@ -1,4 +1,5 @@
-
+import asyncio
+from interface.review import run_browser_survey
 from profile_manager import manager
 from interface.survey import process_question
 
@@ -158,7 +159,8 @@ def main():
         print("5. Delete information")
         print("6. Search profile")
         print("7. Process survey question")
-        print("8. Exit")
+        print("8. Process browser survey")
+        print("9. Exit")
 
         choice = input("\nSelect an option: ").strip()
 
@@ -184,6 +186,9 @@ def main():
             process_survey()
 
         elif choice == "8":
+            asyncio.run(run_browser_survey())
+
+        elif choice == "9":
             print("\nGoodbye!")
             break
 
